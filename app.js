@@ -186,7 +186,7 @@
       b.type = "button";
       b.className = "chip";
       b.textContent = item.label;
-      b.addEventListener("click", () => submit(item.value));
+      b.dataset.value = item.value;
       chipsEl.appendChild(b);
     });
   }
@@ -1920,7 +1920,7 @@ ${w.offset}
     else if (state.phase === "create") {
       state.create = parseCreate(t);
       enterWorld();
-    }     else if (state.phase === "play") {
+    } else if (state.phase === "play") {
       document.getElementById("send").textContent = "发送";
       if (/^保存$|^存档$|^生成存档$/.test(t)) {
         say(buildSave(state.world));
@@ -1946,6 +1946,13 @@ ${w.offset}
     modalTitle.textContent = "存档（可复制）";
     modalText.value = buildSave(state.world);
   }
+
+  chipsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn || !btn.dataset.value) return;
+    e.preventDefault();
+    submit(btn.dataset.value);
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
