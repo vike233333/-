@@ -1,0 +1,13 @@
+{
+  "name": "26岁·真彩世界模拟器 (static site)",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "python3 -m http.server 8000 --bind 0.0.0.0",
+      "description": "Serves the static game (index.html) over HTTP at http://localhost:8000"
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 8000 }
+  ]
+}
